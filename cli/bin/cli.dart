@@ -1,7 +1,8 @@
-import 'package:cli/cli_logic/run_cli.dart';
+import 'package:command_runner/command_runner.dart';
 
-//Main function that runs the program. 
-//It takes a list of command-line arguments and passes them to the runCli function.
+const version = '0.0.1';
+
 void main(List<String> arguments) {
-  runCli(arguments);
+  var commandRunner = CommandRunner()..addCommand(HelpCommand());
+  commandRunner.run(arguments);
 }

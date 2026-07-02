@@ -1,5 +1,3 @@
-import 'dart:io';
-import 'package:http/http.dart' as http;
 import 'package:command_runner/command_runner.dart';
 
 void runCli(List<String> arguments) async { // main is now async and awaits the runner
