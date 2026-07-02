@@ -1,0 +1,33 @@
+Run CLI
+
+import 'package:cli/cli_logic/print_usage.dart';
+import 'package:cli/cli_logic/search_wikipedia.dart';
+
+// The version and description of the CLI application.
+
+const version = '0.0.1';
+const description = 'A simple CLI for Dartpedia';
+
+
+void runCli(List<String> arguments) {
+  if (arguments.isEmpty || arguments.first == 'help') {
+    printUsage();// Print the usage instructions if no arguments are provided or if 'help' is requested
+  } 
+
+  else if (arguments.first == 'version') {
+    print('Dartpedia CLI version $version'); // Print the version information if 'version' is requested
+  } 
+
+  else if (arguments.first == 'description') {
+    print(description); // Print the description of the CLI application if 'description' is requested
+  } 
+
+  else if (arguments.first == 'search') {
+    final inputArgs = arguments.length > 1 ? arguments.sublist(1) : null;
+    searchWikipedia(inputArgs); // Call the searchWikipedia function with the provided arguments (excluding the 'search' command)
+  } 
+
+  else {
+    print('Unknown command: ${arguments.first}'); // Print an error message for unknown commands
+  }
+}
